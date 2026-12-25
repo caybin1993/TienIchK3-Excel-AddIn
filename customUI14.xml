@@ -1,4 +1,4 @@
-<customUI xmlns="http://schemas.microsoft.com/office/2009/07/customui">
+<customUI xmlns="http://schemas.microsoft.com/office/2009/07/customui" onLoad="Ribbon_OnLoad">
   <ribbon>
     <tabs>
       <tab id="tabXepLoaiPN_K3" label="Tiện ích K3">
@@ -295,10 +295,19 @@
           <button id="btnCapNhat_K3"
                   label="Cập Nhật"
                   size="large"
-                  imageMso="CheckForUpdates"
+                  image="iconUpdateNormal"
+                  getVisible="Ribbon_VisCapNhatThuong"
                   onAction="Ribbon_CapNhat"
                   screentip="Kiểm tra &amp; cập nhật bản mới từ GitHub"
                   supertip="Tự động kiểm tra phiên bản mới nhất của Tiện ích K3 trên GitHub và tải cài đặt tự động." />
+          <button id="btnCapNhatMoi_K3"
+                  label="Có Bản Mới!"
+                  size="large"
+                  image="iconUpdateBadge"
+                  getVisible="Ribbon_VisCapNhatMoi"
+                  getScreentip="Ribbon_TipCapNhatMoi"
+                  onAction="Ribbon_CapNhat"
+                  supertip="Đã phát hiện phiên bản mới của Tiện ích K3 trên GitHub. Bấm vào đây để xem chi tiết và tự động cập nhật ngay!" />
           <button id="btnThongTinTacGia_K3"
                   label="Thông Tin Tác Giả"
                   size="large"

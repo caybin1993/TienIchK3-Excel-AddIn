@@ -15,11 +15,62 @@ Option Explicit
         ByVal wType As Long) As Long
 #End If
 
-Public Const K3_CURRENT_VERSION As String = "1.3.0"
+Public Const K3_CURRENT_VERSION As String = "1.3.1"
 Public Const K3_VERSION_DATE As String = "25/12/2026"
 
 Private Const GITHUB_VERSION_URL As String = "https://raw.githubusercontent.com/caybin1993/TienIchK3-Excel-AddIn/main/version.json"
 Private Const GITHUB_XLAM_URL As String = "https://raw.githubusercontent.com/caybin1993/TienIchK3-Excel-AddIn/main/TienIchK3.xlam"
+
+Public gK3Ribbon As IRibbonUI
+Public gHasNewVersion As Boolean
+Public gLatestVersion As String
+
+' ==============================================================================
+' RIBBON ONLOAD & KIEM TRA CAP NHAT NGAM KHI MO EXCEL
+' ==============================================================================
+Public Sub Ribbon_OnLoad(ribbon As IRibbonUI)
+    On Error Resume Next
+    Set gK3Ribbon = ribbon
+    gHasNewVersion = False
+    gLatestVersion = ""
+    ' Kiem tra ngam sau 3 giay de khong lam cham luc khoi dong Excel
+    Application.OnTime Now + TimeValue("00:00:03"), "'" & ThisWorkbook.Name & "'!KiemTraCapNhatNgam"
+End Sub
+
+Public Sub KiemTraCapNhatNgam()
+    On Error Resume Next
+    Dim jsonText As String, remoteVer As String
+    jsonText = HttpGetUtf8Text(GITHUB_VERSION_URL & "?t=" & Format(Now, "yyyymmddhhnnss"), 3500)
+    If Len(Trim(jsonText)) = 0 Then Exit Sub
+
+    remoteVer = ExtractJsonString(jsonText, "version")
+    If Len(remoteVer) = 0 Then Exit Sub
+
+    If CompareVersions(remoteVer, K3_CURRENT_VERSION) > 0 Then
+        gHasNewVersion = True
+        gLatestVersion = remoteVer
+        If Not gK3Ribbon Is Nothing Then
+            gK3Ribbon.InvalidateControl "btnCapNhat_K3"
+            gK3Ribbon.InvalidateControl "btnCapNhatMoi_K3"
+        End If
+    End If
+End Sub
+
+Public Sub Ribbon_VisCapNhatThuong(control As IRibbonControl, ByRef returnedVal)
+    returnedVal = Not gHasNewVersion
+End Sub
+
+Public Sub Ribbon_VisCapNhatMoi(control As IRibbonControl, ByRef returnedVal)
+    returnedVal = gHasNewVersion
+End Sub
+
+Public Sub Ribbon_TipCapNhatMoi(control As IRibbonControl, ByRef returnedVal)
+    If Len(gLatestVersion) > 0 Then
+        returnedVal = "C" & ChrW(243) & " b" & ChrW(7843) & "n m" & ChrW(7899) & "i v" & gLatestVersion & "! B" & ChrW(7845) & "m " & ChrW(273) & ChrW(7875) & " c" & ChrW(7853) & "p nh" & ChrW(7853) & "t ngay."
+    Else
+        returnedVal = "C" & ChrW(243) & " phi" & ChrW(234) & "n b" & ChrW(7843) & "n m" & ChrW(7899) & "i! B" & ChrW(7845) & "m " & ChrW(273) & ChrW(7875) & " c" & ChrW(7853) & "p nh" & ChrW(7853) & "t."
+    End If
+End Sub
 
 ' ==============================================================================
 ' RIBBON CALLBACK: KIEM TRA VA CAP NHAT TU GITHUB
@@ -121,11 +172,11 @@ End Sub
 ' ==============================================================================
 ' HTTP HELPERS (HO TRO TLS 1.2 & UTF-8 TIENG VIET)
 ' ==============================================================================
-Private Function HttpGetUtf8Text(ByVal url As String) As String
+Private Function HttpGetUtf8Text(ByVal url As String, Optional ByVal timeoutMs As Long = 8000) As String
     On Error GoTo ErrHttp
     Dim http As Object
     Set http = CreateObject("MSXML2.ServerXMLHTTP.6.0")
-    http.setTimeouts 5000, 5000, 10000, 10000
+    http.setTimeouts timeoutMs, timeoutMs, timeoutMs, timeoutMs
     http.Open "GET", url, False
     http.setRequestHeader "Cache-Control", "no-cache"
     http.setRequestHeader "Pragma", "no-cache"

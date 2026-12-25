@@ -363,6 +363,40 @@ try {
     if (-not (Test-Path $customUiDir)) { New-Item -ItemType Directory -Path $customUiDir | Out-Null }
     Copy-Item $XmlPath (Join-Path $customUiDir "customUI14.xml") -Force
 
+    # Embed custom PNG icons (update_normal.png & update_badge.png) into customUI/images
+    $iconsSrcDir = Join-Path $ProjectDir "icons"
+    if (Test-Path $iconsSrcDir) {
+        $imgDir = Join-Path $customUiDir "images"
+        $uiRelsDir = Join-Path $customUiDir "_rels"
+        New-Item -ItemType Directory -Force -Path $imgDir | Out-Null
+        New-Item -ItemType Directory -Force -Path $uiRelsDir | Out-Null
+        Copy-Item (Join-Path $iconsSrcDir "update_normal.png") (Join-Path $imgDir "update_normal.png") -Force
+        Copy-Item (Join-Path $iconsSrcDir "update_badge.png")  (Join-Path $imgDir "update_badge.png")  -Force
+
+        $uiRelsContent = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+            '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+            '<Relationship Id="iconUpdateNormal" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="images/update_normal.png"/>' +
+            '<Relationship Id="iconUpdateBadge" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="images/update_badge.png"/>' +
+            '</Relationships>'
+        $utf8NoBomTmp = New-Object System.Text.UTF8Encoding($false)
+        [System.IO.File]::WriteAllText((Join-Path $uiRelsDir "customUI14.xml.rels"), $uiRelsContent, $utf8NoBomTmp)
+
+        # Ensure [Content_Types].xml declares png extension
+        $ctPath = Join-Path $tempDir "[Content_Types].xml"
+        [xml]$ctXml = [System.IO.File]::ReadAllText($ctPath, [System.Text.Encoding]::UTF8)
+        $hasPng = $false
+        foreach ($d in $ctXml.Types.Default) {
+            if ($d.Extension -eq "png") { $hasPng = $true; break }
+        }
+        if (-not $hasPng) {
+            $pngDef = $ctXml.CreateElement("Default", "http://schemas.openxmlformats.org/package/2006/content-types")
+            $pngDef.SetAttribute("Extension", "png")
+            $pngDef.SetAttribute("ContentType", "image/png")
+            $ctXml.Types.AppendChild($pngDef) | Out-Null
+            [System.IO.File]::WriteAllText($ctPath, $ctXml.OuterXml, $utf8NoBomTmp)
+        }
+    }
+
     $relsPath = Join-Path $tempDir "_rels\.rels"
     [xml]$relsXml = Get-Content $relsPath -Raw -Encoding UTF8
     $ns = "http://schemas.openxmlformats.org/package/2006/relationships"

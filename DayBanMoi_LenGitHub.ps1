@@ -18,7 +18,7 @@ $basTxt = [regex]::Replace($basTxt, 'Public Const K3_VERSION_DATE As String = "[
 
 # 2. Dong goi lai TienIchK3.xlam va cai vao may nay
 & (Join-Path $projDir "Build_TienIchK3_AddIn.ps1")
-if ($LASTEXITCODE -ne 0) { throw "Build TienIchK3.xlam that bai!" }
+if (-not $?) { throw "Build TienIchK3.xlam that bai!" }
 Copy-Item (Join-Path $projDir "TienIchK3.xlam") "$env:APPDATA\Microsoft\AddIns\TienIchK3.xlam" -Force
 
 # 3. Cap nhat version.json

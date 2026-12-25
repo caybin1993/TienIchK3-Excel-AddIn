@@ -1,6 +1,6 @@
 {
-  "version": "1.3.0",
+  "version": "1.3.1",
   "date": "25/12/2026",
-  "notes": "Tích hợp Chèn Tiêu Đề, Chèn Văn Bản, Chèn Chữ Ký, Cài lặp tiêu đề in, Đánh số trang, Hộp thoại In 2 Mặt & Chẵn/Lẻ (hỗ trợ in ngược/xuôi) và nút Cập Nhật tự động từ GitHub.",
+  "notes": "Thêm icon PNG Cập Nhật sắc nét, tự động hiện thông báo chấm đỏ Có Bản Mới trên Ribbon và hỗ trợ in ngược/xuôi cho trang Lẻ.",
   "download_url": "https://raw.githubusercontent.com/caybin1993/TienIchK3-Excel-AddIn/main/TienIchK3.xlam"
 }
