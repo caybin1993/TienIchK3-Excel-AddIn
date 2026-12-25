@@ -1,0 +1,120 @@
+Option Explicit
+
+Private Sub UserForm_Initialize()
+    Me.Caption = "Ti" & ChrW(7879) & "n " & ChrW(237) & "ch K3 - Ch" & ChrW(232) & "n Ti" & ChrW(234) & "u " & ChrW(272) & ChrW(7873) & " H" & ChrW(224) & "nh Ch" & ChrW(237) & "nh"
+
+    If Not gTargetHeaderRange Is Nothing Then
+        Me.lblVungChon.Caption = "V" & ChrW(249) & "ng " & ChrW(273) & "ang khoanh: " & _
+            gTargetHeaderRange.Address(False, False) & "  (" & _
+            gTargetHeaderRange.Columns.Count & " c" & ChrW(7897) & "t x " & _
+            gTargetHeaderRange.Rows.Count & " d" & ChrW(242) & "ng)"
+    End If
+
+    ' Nhan tieng Viet Unicode
+    Me.lblCQ.Caption = "C" & ChrW(417) & " quan ch" & ChrW(7911) & " qu" & ChrW(7843) & "n (Tr" & ChrW(225) & "i 1):"
+    Me.lblDV.Caption = ChrW(272) & ChrW(417) & "n v" & ChrW(7883) & " tr" & ChrW(7921) & "c thu" & ChrW(7897) & "c (Tr" & ChrW(225) & "i 2):"
+    Me.chkQuocHieu.Caption = "Ch" & ChrW(232) & "n Qu" & ChrW(7889) & "c hi" & ChrW(7879) & "u - Ti" & ChrW(234) & "u ng" & ChrW(7919) & " (B" & ChrW(234) & "n ph" & ChrW(7843) & "i)"
+    Me.lblQH.Caption = "Qu" & ChrW(7889) & "c hi" & ChrW(7879) & "u (Ph" & ChrW(7843) & "i 1):"
+    Me.lblTN.Caption = "Ti" & ChrW(234) & "u ng" & ChrW(7919) & " (Ph" & ChrW(7843) & "i 2):"
+    Me.lblTD.Caption = "Ti" & ChrW(234) & "u " & ChrW(273) & ChrW(7873) & " ch" & ChrW(237) & "nh (Gi" & ChrW(7919) & "a):"
+    Me.lblPhu.Caption = "D" & ChrW(242) & "ng ph" & ChrW(7909) & " (t" & ChrW(249) & "y ch" & ChrW(7885) & "n):"
+    Me.lblCoQH.Caption = "C" & ChrW(7905) & " ch" & ChrW(7919) & " tr" & ChrW(234) & "n:"
+    Me.lblCoTD.Caption = "C" & ChrW(7905) & " ti" & ChrW(234) & "u " & ChrW(273) & ChrW(7873) & ":"
+    Me.lblKieu.Caption = "Ki" & ChrW(7875) & "u ch" & ChrW(232) & "n:"
+    Me.optShape.Caption = "Khung chu" & ChrW(7849) & "n h" & ChrW(224) & "nh ch" & ChrW(237) & "nh (Khuy" & ChrW(234) & "n d" & ChrW(249) & "ng)"
+    Me.optCell.Caption = ChrW(212) & " Excel g" & ChrW(7897) & "p theo " & ChrW(273) & ChrW(7897) & " r" & ChrW(7897) & "ng th" & ChrW(7921) & "c"
+
+    Me.btnLuuMau.Caption = "L" & ChrW(432) & "u l" & ChrW(224) & "m m" & ChrW(7851) & "u"
+    Me.btnChen.Caption = "Ch" & ChrW(232) & "n Ti" & ChrW(234) & "u " & ChrW(272) & ChrW(7873)
+    Me.btnHuy.Caption = ChrW(272) & ChrW(243) & "ng"
+
+    ' Nap ComboBox co chu (tu 10 den 20)
+    Dim sz As Long
+    Me.cboCoQH.Clear
+    Me.cboCoTD.Clear
+    For sz = 10 To 20
+        Me.cboCoQH.AddItem CStr(sz)
+        Me.cboCoTD.AddItem CStr(sz)
+    Next sz
+
+    ' Gia tri mac dinh (hoac mau da luu)
+    Dim defCQ As String, defDV As String, defQH As String, defTN As String, defTD As String
+    defCQ = "TR" & ChrW(7840) & "I GIAM QU" & ChrW(7842) & "NG NINH"
+    defDV = "PH" & ChrW(194) & "N TR" & ChrW(7840) & "I S" & ChrW(7888) & " 3"
+    defQH = "C" & ChrW(7896) & "NG H" & ChrW(210) & "A X" & ChrW(195) & " H" & ChrW(7896) & "I CH" & ChrW(7910) & " NGH" & ChrW(296) & "A VI" & ChrW(7878) & "T NAM"
+    defTN = ChrW(272) & ChrW(7897) & "c l" & ChrW(7853) & "p - T" & ChrW(7921) & " do - H" & ChrW(7841) & "nh ph" & ChrW(250) & "c"
+    defTD = "DANH S" & ChrW(193) & "CH C" & ChrW(193) & "N B" & ChrW(7896) & " CHI" & ChrW(7870) & "N S" & ChrW(296)
+
+    Me.txtCQ.Text = DocMauTieuDe("CQCapTren", defCQ)
+    Me.txtDV.Text = DocMauTieuDe("DonVi", defDV)
+    Me.chkQuocHieu.Value = (DocMauTieuDe("CoQuocHieu", "1") = "1")
+    Me.txtQH.Text = DocMauTieuDe("QuocHieu", defQH)
+    Me.txtTN.Text = DocMauTieuDe("TieuNgu", defTN)
+    Me.txtTD.Text = DocMauTieuDe("TieuDeChinh", defTD)
+    Me.txtPhu.Text = DocMauTieuDe("DongPhu", "")
+    Me.cboCoQH.Value = DocMauTieuDe("CoChuQH", "14")
+    Me.cboCoTD.Value = DocMauTieuDe("CoChuTD", "14")
+
+    If DocMauTieuDe("KieuShape", "1") = "1" Then
+        Me.optShape.Value = True
+    Else
+        Me.optCell.Value = True
+    End If
+
+    CapNhatQuocHieu
+End Sub
+
+Private Sub chkQuocHieu_Click()
+    CapNhatQuocHieu
+End Sub
+
+Private Sub CapNhatQuocHieu()
+    Me.txtQH.Enabled = Me.chkQuocHieu.Value
+    Me.txtTN.Enabled = Me.chkQuocHieu.Value
+End Sub
+
+Private Sub LayDuLieu(ByRef cq As String, ByRef dv As String, ByRef coQH As Boolean, _
+                      ByRef qh As String, ByRef tn As String, ByRef td As String, ByRef phu As String, _
+                      ByRef cQH As Single, ByRef cTD As Single, ByRef kShape As Boolean)
+    cq = Trim(Me.txtCQ.Text)
+    dv = Trim(Me.txtDV.Text)
+    coQH = Me.chkQuocHieu.Value
+    qh = Trim(Me.txtQH.Text)
+    tn = Trim(Me.txtTN.Text)
+    td = Trim(Me.txtTD.Text)
+    phu = Trim(Me.txtPhu.Text)
+    cQH = Val(Me.cboCoQH.Value)
+    If cQH < 10 Or cQH > 20 Then cQH = 14
+    cTD = Val(Me.cboCoTD.Value)
+    If cTD < 10 Or cTD > 20 Then cTD = 14
+    kShape = Me.optShape.Value
+End Sub
+
+Private Sub btnLuuMau_Click()
+    Dim cq As String, dv As String, coQH As Boolean, qh As String, tn As String
+    Dim td As String, phu As String, cQH As Single, cTD As Single, kShape As Boolean
+    LayDuLieu cq, dv, coQH, qh, tn, td, phu, cQH, cTD, kShape
+    LuuMauTieuDe cq, dv, coQH, qh, tn, td, phu, cQH, cTD, kShape
+    ShowMsgTD ChrW(272) & ChrW(227) & " l" & ChrW(432) & "u m" & ChrW(7851) & "u ti" & ChrW(234) & "u " & ChrW(273) & ChrW(7873) & " m" & ChrW(7863) & "c " & ChrW(273) & ChrW(7883) & "nh!", vbInformation
+End Sub
+
+Private Sub btnChen_Click()
+    Dim cq As String, dv As String, coQH As Boolean, qh As String, tn As String
+    Dim td As String, phu As String, cQH As Single, cTD As Single, kShape As Boolean
+    LayDuLieu cq, dv, coQH, qh, tn, td, phu, cQH, cTD, kShape
+    LuuMauTieuDe cq, dv, coQH, qh, tn, td, phu, cQH, cTD, kShape
+
+    Me.Hide
+    If Not gTargetHeaderRange Is Nothing Then
+        If kShape Then
+            ThucHienChenTieuDe_Shape gTargetHeaderRange, cq, dv, coQH, qh, tn, td, phu, cQH, cTD
+        Else
+            ThucHienChenTieuDe_Cells gTargetHeaderRange, cq, dv, coQH, qh, tn, td, phu, cQH, cTD
+        End If
+    End If
+    Unload Me
+End Sub
+
+Private Sub btnHuy_Click()
+    Unload Me
+End Sub

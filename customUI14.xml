@@ -1,0 +1,313 @@
+<customUI xmlns="http://schemas.microsoft.com/office/2009/07/customui">
+  <ribbon>
+    <tabs>
+      <tab id="tabXepLoaiPN_K3" label="Tiện ích K3">
+        <group id="grpVanBanHoTen_K3" label="VĂN BẢN HỌ TÊN">
+          <button id="btnHoanTac_K3"
+                  label="Hoàn Tác"
+                  size="large"
+                  imageMso="Undo"
+                  onAction="Ribbon_HoanTac"
+                  screentip="Hoàn tác thao tác văn bản gần nhất"
+                  supertip="Khôi phục lại dữ liệu trước khi chạy lệnh xử lý văn bản / họ tên gần nhất." />
+          <menu id="mnuTachHoTen_K3"
+                label="Tách Họ Tên"
+                size="large"
+                imageMso="GroupSort"
+                screentip="Tách Họ đệm, Tên và Năm sinh"
+                supertip="Tách cột Họ và Tên đang chọn thành Họ đệm + Tên, Họ và Tên + Năm sinh, hoặc Họ đệm + Tên + Năm sinh.">
+            <button id="btnTachHoTen2_K3" label="Tách Họ đệm + Tên (2 cột)" imageMso="DataTextToColumns" onAction="Ribbon_TachHoTen" />
+            <button id="btnTachHoTenNamSinh2_K3" label="Tách Họ và Tên + Năm sinh (2 cột)" imageMso="DateAndTimeInsert" onAction="Ribbon_TachHoTenNamSinh2" />
+            <button id="btnTachHoTen3_K3" label="Tách Họ đệm + Tên + Năm sinh (3 cột)" imageMso="CalendarView" onAction="Ribbon_TachHoTenNamSinh" />
+          </menu>
+
+          <button id="btnGhepHoTen_K3"
+                  label="Ghép Họ Tên"
+                  size="normal"
+                  imageMso="MergeCenter"
+                  onAction="Ribbon_GhepHoTen"
+                  screentip="Ghép Họ đệm và Tên"
+                  supertip="Ghép các cột đang chọn thành Họ và Tên đầy đủ sang cột bên phải." />
+          <button id="btnSapXepVN_K3"
+                  label="Sắp Xếp VN"
+                  size="normal"
+                  imageMso="SortAscendingExcel"
+                  onAction="Ribbon_SapXepVN"
+                  screentip="Sắp xếp chuẩn tiếng Việt"
+                  supertip="Sắp xếp bảng/vùng đang chọn theo bảng chữ cái tiếng Việt (hỗ trợ sắp xếp theo Tên trước, Họ đệm sau)." />
+          <menu id="mnuDoiKieuChu_K3"
+                label="Đổi Kiểu Chữ"
+                size="normal"
+                imageMso="ChangeCase"
+                screentip="Đổi kiểu chữ tiếng Việt"
+                supertip="Chuyển đổi chữ HOA, chữ thường, Viết Hoa Đầu Từ, Viết hoa đầu câu chuẩn Unicode tiếng Việt.">
+            <button id="btnChuHoa_K3" label="CHỮ IN HOA (ABC)" imageMso="FontSizeIncrease" onAction="Ribbon_ChuHoa" />
+            <button id="btnChuThuong_K3" label="chữ thường (abc)" imageMso="FontSizeDecrease" onAction="Ribbon_ChuThuong" />
+            <button id="btnHoaDauTu_K3" label="Viết Hoa Đầu Từ (Abc Def)" imageMso="Font" onAction="Ribbon_HoaDauTu" />
+            <button id="btnHoaDauCau_K3" label="Viết hoa đầu câu (Abc def)" imageMso="TextAlignLeft" onAction="Ribbon_HoaDauCau" />
+          </menu>
+
+          <menu id="mnuChuyenMaFont_K3"
+                label="Chuyển Mã Font"
+                size="normal"
+                imageMso="FontColorPicker"
+                screentip="Chuyển mã font tiếng Việt"
+                supertip="Chuyển đổi qua lại giữa Unicode, TCVN3 (ABC) và VNI-Windows cho vùng đang chọn.">
+            <button id="btnTCVN3ToUni_K3" label="TCVN3 (ABC) → Unicode" onAction="Ribbon_TCVN3ToUni" />
+            <button id="btnVNIToUni_K3" label="VNI-Windows → Unicode" onAction="Ribbon_VNIToUni" />
+            <menuSeparator id="sepMaFont_K3" />
+            <button id="btnUniToTCVN3_K3" label="Unicode → TCVN3 (ABC)" onAction="Ribbon_UniToTCVN3" />
+            <button id="btnUniToVNI_K3" label="Unicode → VNI-Windows" onAction="Ribbon_UniToVNI" />
+          </menu>
+          <button id="btnXoaDauVN_K3"
+                  label="Xóa Dấu VN"
+                  size="normal"
+                  imageMso="ClearFormats"
+                  onAction="Ribbon_XoaDauVN"
+                  screentip="Xóa dấu tiếng Việt"
+                  supertip="Loại bỏ toàn bộ dấu tiếng Việt (giữ nguyên chữ hoa/thường) cho vùng đang chọn." />
+          <menu id="mnuLamSachChu_K3"
+                label="Làm Sạch Chữ"
+                size="normal"
+                imageMso="Spelling"
+                screentip="Làm sạch chữ &amp; định dạng"
+                supertip="Xóa khoảng trắng thừa, ký tự ẩn hoặc xóa sạch màu nền, viền kẻ và đưa về Times New Roman 12.">
+            <button id="btnLamSachVanBan_K3" label="Làm sạch chữ (xóa dấu cách thừa, ký tự ẩn)" imageMso="Spelling" onAction="Ribbon_LamSachChu" />
+            <button id="btnLamSachToanBo_K3" label="Làm sạch chữ + Xóa định dạng (Times New Roman 12)" imageMso="ClearFormats" onAction="Ribbon_LamSachToanBo" />
+          </menu>
+        </group>
+
+        <group id="grpSoLieu_K3" label="TIỆN ÍCH">
+          <menu id="mnuSoiDongCot_K3"
+                label="Soi Dòng Cột"
+                size="large"
+                imageMso="ConditionalFormattingHighlightCellsMenu"
+                screentip="Soi dòng &amp; cột đang chọn"
+                supertip="Tự động tô sáng dòng (và cột) đang trỏ chuột giúp dễ đọc bảng nhiều cột mà không làm mất màu nền gốc.">
+            <button id="btnSoiDongCot_K3" label="Bật Soi Dòng &amp; Cột" imageMso="ConditionalFormattingHighlightCellsMenu" onAction="Ribbon_SoiDongCot" />
+            <button id="btnSoiDongNgang_K3" label="Chỉ Soi Dòng Ngang" onAction="Ribbon_SoiDongNgang" />
+            <menuSeparator id="sepSoiMau_K3" title="MÀU SẮC SOI DÒNG CỘT" />
+            <button id="btnSoiMauVang_K3" label="Màu Vàng Nổi Bật (Mặc định - Rõ nhất)" onAction="Ribbon_SoiMauVang" />
+            <button id="btnSoiMauXanhDuong_K3" label="Màu Xanh Da Trời Rõ" onAction="Ribbon_SoiMauXanhDuong" />
+            <button id="btnSoiMauXanhLa_K3" label="Màu Xanh Lá Mạ" onAction="Ribbon_SoiMauXanhLa" />
+            <button id="btnSoiMauCam_K3" label="Màu Cam Đào Rõ" onAction="Ribbon_SoiMauCam" />
+            <menuSeparator id="sepSoiTat_K3" />
+            <button id="btnTatSoiDongCot_K3" label="Tắt Chế Độ Soi" imageMso="ClearFormats" onAction="Ribbon_TatSoiDongCot" />
+          </menu>
+          <menu id="mnuHoanDoi_K3"
+                label="Hoán Đổi"
+                size="large"
+                imageMso="RefreshAll"
+                screentip="Hoán đổi màu, 2 vùng, 2 hàng, 2 cột"
+                supertip="Hỗ trợ giữ Ctrl chọn 2 đối tượng để đổi ngay 1 click, hoặc bấm nút rồi quét chuột chọn từng vùng.">
+            <button id="btnHoanDoiMau2O_K3" label="Hoán đổi màu của hai ô" imageMso="FillColorPicker" onAction="Ribbon_HoanDoiMau2O" />
+            <button id="btnHoanDoi2Vung_K3" label="Hoán đổi giá trị 2 vùng" imageMso="TableSelect" onAction="Ribbon_HoanDoi2Vung" />
+            <button id="btnHoanDoi2Hang_K3" label="Hoán đổi giá trị 2 hàng" imageMso="TableSelectRow" onAction="Ribbon_HoanDoi2Hang" />
+            <button id="btnHoanDoi2Cot_K3" label="Hoán đổi giá trị 2 cột" imageMso="TableSelectColumn" onAction="Ribbon_HoanDoi2Cot" />
+          </menu>
+          <button id="btnDinhDangSo_K3"
+                  label="Định Dạng Số"
+                  size="normal"
+                  imageMso="CommaStyle"
+                  onAction="Ribbon_DinhDangSo"
+                  screentip="Định dạng số chuẩn phân cách hàng nghìn"
+                  supertip="Chuyển số dạng chữ về số thực và định dạng phân cách hàng nghìn (#,##0) cho vùng đang chọn." />
+          <button id="btnDanhSTT_K3"
+                  label="Đánh STT"
+                  size="normal"
+                  imageMso="Numbering"
+                  onAction="Ribbon_DanhSTT"
+                  screentip="Đánh số thứ tự tự động"
+                  supertip="Đánh số thứ tự 1, 2, 3... cho cột đang chọn (tự bỏ qua dòng đang ẩn khi lọc AutoFilter)." />
+          <button id="btnSaoChepTinhThanh_K3"
+                  label="Sao Chép Tỉnh/Thành"
+                  size="normal"
+                  imageMso="Copy"
+                  onAction="Ribbon_SaoChepTinhThanh"
+                  screentip="Trích xuất Tỉnh/Thành phố sang cột bên phải"
+                  supertip="Tự động lấy phần Tỉnh/Thành phố ở cuối địa chỉ (VD: TP. Hải Phòng, tỉnh Quảng Ninh) sang cột bên phải." />
+          <menu id="mnuDocSoRaChu_K3"
+                label="Đọc Số Ra Chữ"
+                size="large"
+                imageMso="Calculator"
+                screentip="Đọc số thuần túy hoặc đọc tiền VNĐ"
+                supertip="Đọc cột số đang chọn ra chữ tiếng Việt sang cột bên phải.">
+            <button id="btnDocSoThuanTuy_K3" label="Đọc Số (Thuần Túy)" imageMso="NumberingGallery" onAction="Ribbon_DocSoThuanTuy" />
+            <button id="btnDocTienVND_K3" label="Đọc Tiền VNĐ" imageMso="Calculator" onAction="Ribbon_DocTienVND" />
+          </menu>
+          <button id="btnChuanHoaSDT_K3"
+                  label="Chuẩn Hóa SĐT"
+                  size="normal"
+                  imageMso="AssignTask"
+                  onAction="Ribbon_ChuanHoaSDT"
+                  screentip="Chuẩn hóa số điện thoại Việt Nam"
+                  supertip="Xóa khoảng trắng, chuyển +84 thành 0, tự bù số 0 đầu và định dạng chuẩn SĐT." />
+          <button id="btnChuanHoaCCCD_K3"
+                  label="Chuẩn Hóa Căn Cước"
+                  size="normal"
+                  imageMso="AddressBook"
+                  onAction="Ribbon_ChuanHoaCCCD"
+                  screentip="Chuẩn hóa số CCCD 12 số"
+                  supertip="Chuyển về dạng Text 12 số, tự bù số 0 đầu bị Excel cắt mất và tô đỏ nhạt các số sai độ dài." />
+          <menu id="mnuXuLyNgayThang_K3"
+                label="Xử Lý Ngày Tháng"
+                size="normal"
+                imageMso="DateInsert"
+                screentip="Chuẩn hóa, tách và đọc ngày tháng"
+                supertip="Chuẩn hóa ngày về dd/mm/yyyy, tách 3 cột Ngày-Tháng-Năm hoặc đọc ngày thành chữ hành chính.">
+            <button id="btnChuanHoaNgay_K3" label="Chuẩn Hóa Ngày (dd/mm/yyyy)" imageMso="DateInsert" onAction="Ribbon_ChuanHoaNgayThang" />
+            <button id="btnTachNgayThangNam_K3" label="Tách Ngày - Tháng - Năm (3 Cột)" imageMso="TableSelect" onAction="Ribbon_TachNgayThangNam" />
+            <button id="btnDocNgayThang_K3" label="Đọc Ngày Thành Chữ Hành Chính" imageMso="CalendarView" onAction="Ribbon_DocNgayThang" />
+          </menu>
+          <menu id="mnuDienOTrong_K3"
+                label="Điền Ô Trống"
+                size="large"
+                imageMso="NumberingGallery"
+                screentip="Điền STT ngang/dọc, điền Thứ, điền ô trống &amp; tô màu ô trống"
+                supertip="Điền số thứ tự tự động (ngang hoặc dọc), điền Thứ 2 → Chủ nhật, điền giá trị tùy chọn vào ô trống và tô màu đánh dấu ô trống.">
+            <button id="btnDienSTTNgangDoc_K3" label="Điền STT tự động (Ngang &amp; Dọc)" imageMso="NumberingGallery" onAction="Ribbon_DienSTTNgangDoc" />
+            <button id="btnDienThuTuDong_K3" label="Điền Thứ (Thứ 2, Thứ 3... Chủ nhật)" imageMso="CalendarView" onAction="Ribbon_DienThuTuDong" />
+            <menuSeparator id="sepDienOTrong_K3" />
+            <button id="btnDienOTrongTuyChon_K3" label="Điền ô trống bằng giá trị tùy chọn..." imageMso="AssignTask" onAction="Ribbon_DienOTrongTuyChon" />
+            <button id="btnDanhDauOTrong_K3" label="Đánh dấu (tô màu) các ô trống" imageMso="ConditionalFormattingHighlightCellsMenu" onAction="Ribbon_DanhDauOTrong" />
+          </menu>
+        </group>
+
+        <group id="grpDiChuyen_K3" label="Di chuyển">
+          <button id="btnDiChuyenLen_K3"
+                  label="Di chuyển lên"
+                  size="normal"
+                  imageMso="OutlineMoveUp"
+                  onAction="Ribbon_DiChuyenLen"
+                  screentip="Di chuyển hàng lên 1 dòng"
+                  supertip="Đẩy hàng (hoặc các hàng đang chọn) lên trên 1 dòng, giữ nguyên định dạng và công thức." />
+          <button id="btnDiChuyenXuong_K3"
+                  label="Di chuyển xuống"
+                  size="normal"
+                  imageMso="OutlineMoveDown"
+                  onAction="Ribbon_DiChuyenXuong"
+                  screentip="Di chuyển hàng xuống 1 dòng"
+                  supertip="Đẩy hàng (hoặc các hàng đang chọn) xuống dưới 1 dòng, giữ nguyên định dạng và công thức." />
+          <button id="btnDiChuyenTrai_K3"
+                  label="Di chuyển trái"
+                  size="large"
+                  imageMso="IndentDecreaseExcel"
+                  onAction="Ribbon_DiChuyenTrai"
+                  screentip="Di chuyển cột sang trái 1 cột"
+                  supertip="Đẩy cột (hoặc các cột đang chọn) sang trái 1 cột, giữ nguyên độ rộng, định dạng và công thức." />
+          <button id="btnDiChuyenPhai_K3"
+                  label="Di chuyển phải"
+                  size="large"
+                  imageMso="IndentIncreaseExcel"
+                  onAction="Ribbon_DiChuyenPhai"
+                  screentip="Di chuyển cột sang phải 1 cột"
+                  supertip="Đẩy cột (hoặc các cột đang chọn) sang phải 1 cột, giữ nguyên độ rộng, định dạng và công thức." />
+          <menu id="mnuThemCot_K3"
+                label="Thêm Cột"
+                size="large"
+                imageMso="TableSelect"
+                screentip="Thêm cột / thêm hàng nhanh"
+                supertip="Chèn nhanh 1 cột bên trái, bên phải, nhiều cột cùng lúc hoặc chèn thêm hàng trên/dưới.">
+            <button id="btnThemCotTrai_K3" label="Thêm 1 cột bên Trái" imageMso="IndentDecreaseExcel" onAction="Ribbon_ThemCotTrai" />
+            <button id="btnThemCotPhai_K3" label="Thêm 1 cột bên Phải" imageMso="IndentIncreaseExcel" onAction="Ribbon_ThemCotPhai" />
+            <button id="btnThemNhieuCot_K3" label="Thêm nhiều cột (nhập số lượng)..." imageMso="TableSelect" onAction="Ribbon_ThemNhieuCot" />
+            <menuSeparator id="sepThemHang_K3" />
+            <button id="btnThemHangTren_K3" label="Thêm 1 hàng bên Trên" imageMso="OutlineMoveUp" onAction="Ribbon_ThemHangTren" />
+            <button id="btnThemHangDuoi_K3" label="Thêm 1 hàng bên Dưới" imageMso="OutlineMoveDown" onAction="Ribbon_ThemHangDuoi" />
+          </menu>
+        </group>
+
+        <group id="grpRaSoatDinhDang_K3" label="RÀ SOÁT ĐỊNH DẠNG">
+          <menu id="mnuRaSoatDinhDang_K3"
+                label="Rà Soát &amp; Định Dạng"
+                size="large"
+                imageMso="FindDialog"
+                screentip="Rà soát lỗi và định dạng nhanh"
+                supertip="Tô màu ô trùng lặp, xóa dòng trống, kẻ khung chuẩn, tự giãn dòng và xóa màu nền.">
+            <button id="btnToMauTrungLap_K3" label="Tô màu ô trùng lặp" imageMso="ConditionalFormattingHighlightCellsMenu" onAction="Ribbon_ToMauTrungLap" />
+            <button id="btnXoaDongTrong_K3" label="Xóa dòng trống" imageMso="TableRowsDelete" onAction="Ribbon_XoaDongTrong" />
+            <menuSeparator id="sepRaSoat1_K3" />
+            <button id="btnKeKhungChuan_K3" label="Kẻ khung chuẩn (Times New Roman)" imageMso="BordersAll" onAction="Ribbon_KeKhungChuan" />
+            <button id="btnAutoFitDong_K3" label="Tự động giãn dòng (AutoFit)" imageMso="RowHeight" onAction="Ribbon_AutoFitDong" />
+            <button id="btnXoaMauNen_K3" label="Xóa màu nền đánh dấu" imageMso="ClearFormats" onAction="Ribbon_XoaMauNen" />
+          </menu>
+        </group>
+
+        <group id="grpQuanLyBaoMat_K3" label="QUẢN LÝ BẢO MẬT">
+          <menu id="mnuQuanLyBaoMat_K3"
+                label="Quản Lý &amp; Bảo Mật"
+                size="large"
+                imageMso="SheetProtect"
+                screentip="Bảo vệ Sheet, khóa công thức và quản lý Sheet"
+                supertip="Khóa/Mở khóa Sheet, khóa riêng ô công thức, hiện toàn bộ Sheet ẩn và tạo Mục lục Sheet.">
+            <button id="btnKhoaSheet_K3" label="Khóa bảo vệ Sheet hiện tại" imageMso="SheetProtect" onAction="Ribbon_KhoaSheet" />
+            <button id="btnMoKhoaSheet_K3" label="Mở khóa Sheet hiện tại" imageMso="Lock" onAction="Ribbon_MoKhoaSheet" />
+            <button id="btnKhoaCongThuc_K3" label="Chỉ khóa ô công thức (cho nhập dữ liệu)" imageMso="FormulasMoreFunctionsMenu" onAction="Ribbon_KhoaCongThuc" />
+            <menuSeparator id="sepBaoMat1_K3" />
+            <button id="btnHienTatCaSheet_K3" label="Hiện tất cả các Sheet bị ẩn" imageMso="SheetUnhide" onAction="Ribbon_HienTatCaSheet" />
+            <button id="btnTaoMucLucSheet_K3" label="Tạo Mục Lục Sheet (có link bấm)" imageMso="HyperlinkInsert" onAction="Ribbon_TaoMucLucSheet" />
+          </menu>
+        </group>
+
+        <group id="grpInAnXuatBan_K3" label="IN ẤN XUẤT BẢN">
+          <menu id="mnuInAnXuatBan_K3"
+                label="In Ấn &amp; Xuất Bản"
+                size="large"
+                imageMso="FilePrint"
+                screentip="In 2 mặt thủ công, In Lẻ/Chẵn và Xuất PDF"
+                supertip="Hỗ trợ in 2 mặt thủ công (in trang lẻ 1,3,5 trước rồi lật giấy in trang chẵn), xuất PDF nhanh và căn vừa 1 trang ngang A4.">
+            <button id="btnIn2MatThuCong_K3" label="In 2 mặt thủ công (Lẻ trước → Chẵn sau)" imageMso="FilePrint" onAction="Ribbon_In2MatThuCong" />
+            <button id="btnInTrangLe_K3" label="Chỉ in các trang Lẻ (1, 3, 5...)" imageMso="FilePrintQuick" onAction="Ribbon_InTrangLe" />
+            <button id="btnInTrangChan_K3" label="Chỉ in các trang Chẵn (2, 4, 6...)" imageMso="FilePrintQuick" onAction="Ribbon_InTrangChan" />
+            <menuSeparator id="sepInAn1_K3" />
+            <button id="btnXuatPDFSheet_K3" label="Xuất Sheet hiện tại ra PDF" imageMso="FileSaveAsPdfOrXps" onAction="Ribbon_XuatPDFSheet" />
+            <button id="btnXuatPDFAll_K3" label="Xuất toàn bộ File ra PDF" imageMso="FileSaveAsPdfOrXps" onAction="Ribbon_XuatPDFAll" />
+            <button id="btnCanTrangIn_K3" label="Căn vừa 1 trang ngang (A4)" imageMso="PageSetupPageDialog" onAction="Ribbon_CanTrangIn" />
+            <menuSeparator id="sepInAn2_K3" />
+            <button id="btnCaiLapTieuDeIn_K3" label="Cài lặp tiêu đề in (theo dòng đang chọn)" imageMso="PrintTitles" onAction="Ribbon_CaiLapTieuDeIn" />
+            <button id="btnXoaLapTieuDeIn_K3" label="Xóa lặp tiêu đề in" imageMso="ClearFormats" onAction="Ribbon_XoaLapTieuDeIn" />
+            <button id="btnDanhSoTrang_K3" label="Đánh số trang (Tùy chọn vị trí, kiểu, ẩn trang 1...)" imageMso="HeaderFooterPageNumberInsert" onAction="Ribbon_DanhSoTrang" />
+          </menu>
+          <button id="btnChenTieuDe_K3"
+                  label="Chèn Tiêu Đề"
+                  size="large"
+                  imageMso="PrintTitles"
+                  onAction="Ribbon_ChenTieuDe"
+                  screentip="Chèn tiêu đề hành chính (Quốc hiệu, Cơ quan, Tiêu đề bảng)"
+                  supertip="Khoanh vùng đầu bảng rồi bấm nút này để chèn chuẩn Quốc hiệu - Tiêu ngữ, tên Cơ quan, đường gạch chân và Tiêu đề chính vừa khít vùng khoanh." />
+          <button id="btnChenVanBan_K3"
+                  label="Chèn Văn Bản"
+                  size="large"
+                  imageMso="AlignJustify"
+                  onAction="Ribbon_ChenVanBan"
+                  screentip="Chèn đoạn nội dung văn bản vừa khít vùng khoanh"
+                  supertip="Khoanh vùng bất kỳ trên bảng để gõ đoạn văn bản nhiều dòng (hỗ trợ căn đều 2 bên, thụt đầu dòng, đậm/nghiêng/gạch chân, tự vừa khít không tràn chữ)." />
+          <button id="btnChenChuKy_K3"
+                  label="Chèn Chữ Ký"
+                  size="large"
+                  imageMso="TextBoxInsert"
+                  onAction="Ribbon_ChenChuKy"
+                  screentip="Chèn khối chữ ký cuối trang vừa khít vùng khoanh"
+                  supertip="Khoanh vùng cuối bảng rồi bấm nút này để nhập Chức vụ &amp; Họ tên (1-5 người) tự căn đều vừa khít vùng chọn, không tràn chữ." />
+        </group>
+
+        <group id="grpThongTin_K3" label="THÔNG TIN TÁC GIẢ">
+          <button id="btnCapNhat_K3"
+                  label="Cập Nhật"
+                  size="large"
+                  imageMso="CheckForUpdates"
+                  onAction="Ribbon_CapNhat"
+                  screentip="Kiểm tra &amp; cập nhật bản mới từ GitHub"
+                  supertip="Tự động kiểm tra phiên bản mới nhất của Tiện ích K3 trên GitHub và tải cài đặt tự động." />
+          <button id="btnThongTinTacGia_K3"
+                  label="Thông Tin Tác Giả"
+                  size="large"
+                  imageMso="Info"
+                  onAction="Ribbon_ThongTinTacGia"
+                  screentip="Thông tin tác giả &amp; Tiện ích K3"
+                  supertip="Xem phiên bản và thông tin liên hệ hỗ trợ, nâng cấp của Tiện ích K3." />
+        </group>
+      </tab>
+    </tabs>
+  </ribbon>
+</customUI>

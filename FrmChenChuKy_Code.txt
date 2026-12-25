@@ -1,0 +1,166 @@
+Option Explicit
+
+Private Sub UserForm_Initialize()
+    Dim i As Long
+    Me.Caption = "Ti" & ChrW(7879) & "n " & ChrW(237) & "ch K3 - Ch" & ChrW(232) & "n Kh" & ChrW(7889) & "i Ch" & ChrW(7919) & " K" & ChrW(253)
+
+    ' Thong tin vung dang khoanh
+    If Not gTargetSignatureRange Is Nothing Then
+        Me.lblVungChon.Caption = "V" & ChrW(249) & "ng " & ChrW(273) & "ang khoanh: " & _
+            gTargetSignatureRange.Address(False, False) & "  (" & _
+            gTargetSignatureRange.Columns.Count & " c" & ChrW(7897) & "t x " & _
+            gTargetSignatureRange.Rows.Count & " d" & ChrW(242) & "ng)"
+    End If
+
+    ' Nhan tieng Viet Unicode
+    Me.lblSoNguoi.Caption = "S" & ChrW(7889) & " ng" & ChrW(432) & ChrW(7901) & "i k" & ChrW(253) & ":"
+    Me.lblCoChu.Caption = "C" & ChrW(7905) & " ch" & ChrW(7919) & ":"
+    Me.chkNgay.Caption = "Ch" & ChrW(232) & "n d" & ChrW(242) & "ng ng" & ChrW(224) & "y th" & ChrW(225) & "ng"
+    Me.lblNgay.Caption = ChrW(272) & ChrW(7883) & "a danh & ng" & ChrW(224) & "y:"
+    Me.lblKieu.Caption = "Ki" & ChrW(7875) & "u ch" & ChrW(232) & "n:"
+    Me.optShape.Caption = "Khung chia " & ChrW(273) & ChrW(7873) & "u tuy" & ChrW(7879) & "t " & ChrW(273) & ChrW(7889) & "i (Khuy" & ChrW(234) & "n d" & ChrW(249) & "ng)"
+    Me.optCell.Caption = ChrW(212) & " Excel g" & ChrW(7897) & "p theo " & ChrW(273) & ChrW(7897) & " r" & ChrW(7897) & "ng th" & ChrW(7921) & "c"
+    Me.lblColCV.Caption = "Ch" & ChrW(7913) & "c v" & ChrW(7909) & " (t" & ChrW(7921) & " " & ChrW(273) & ChrW(7897) & "ng IN HOA, " & ChrW(272) & ChrW(7853) & "m)"
+    Me.lblColHT.Caption = "C" & ChrW(7845) & "p b" & ChrW(7853) & "c / H" & ChrW(7885) & " v" & ChrW(224) & " t" & ChrW(234) & "n (" & ChrW(272) & ChrW(7853) & "m)"
+
+    Me.btnLuuMau.Caption = "L" & ChrW(432) & "u l" & ChrW(224) & "m m" & ChrW(7851) & "u"
+    Me.btnChen.Caption = "Ch" & ChrW(232) & "n Ch" & ChrW(7919) & " K" & ChrW(253)
+    Me.btnHuy.Caption = ChrW(272) & ChrW(243) & "ng"
+
+    ' Nap ComboBox So nguoi ky (1..5)
+    Me.cboSoNguoi.Clear
+    For i = 1 To 5
+        Me.cboSoNguoi.AddItem CStr(i)
+    Next i
+
+    ' Nap ComboBox Co chu
+    Me.cboCoChu.Clear
+    Me.cboCoChu.AddItem "10"
+    Me.cboCoChu.AddItem "11"
+    Me.cboCoChu.AddItem "12"
+    Me.cboCoChu.AddItem "13"
+    Me.cboCoChu.AddItem "14"
+
+    ' Doc mau da luu (hoac gia tri mac dinh)
+    Dim savedSoNguoi As String, savedCoNgay As String, savedDiaDanh As String
+    Dim savedKieu As String, savedCoChu As String
+    savedSoNguoi = DocMauChuKy("SoNguoi", "4")
+    savedCoNgay = DocMauChuKy("CoNgay", "1")
+    savedDiaDanh = DocMauChuKy("DiaDanh", "Qu" & ChrW(7843) & "ng Ninh")
+    savedKieu = DocMauChuKy("KieuShape", "1")
+    savedCoChu = DocMauChuKy("CoChu", "12")
+
+    Me.cboSoNguoi.Value = savedSoNguoi
+    Me.chkNgay.Value = (savedCoNgay = "1")
+    Me.txtNgay.Text = TaoChuoiNgayHomNay(savedDiaDanh)
+    Me.txtNgay.Enabled = Me.chkNgay.Value
+    If savedKieu = "1" Then
+        Me.optShape.Value = True
+    Else
+        Me.optCell.Value = True
+    End If
+    Me.cboCoChu.Value = savedCoChu
+
+    ' Nap 5 cap Chuc vu & Ho ten
+    Dim defCV(1 To 5) As String, defHT(1 To 5) As String
+    defCV(1) = "PH" & ChrW(211) & " GI" & ChrW(193) & "M TH" & ChrW(7882) & " PH" & ChrW(7908) & " TR" & ChrW(193) & "CH"
+    defCV(2) = "C" & ChrW(193) & "N B" & ChrW(7896) & " " & ChrW(272) & ChrW(7896) & "I THAM M" & ChrW(431) & "U"
+    defCV(3) = "PH" & ChrW(211) & " TR" & ChrW(431) & ChrW(7902) & "NG PH" & ChrW(194) & "N TR" & ChrW(7840) & "I"
+    defCV(4) = "C" & ChrW(193) & "N B" & ChrW(7896) & " L" & ChrW(7852) & "P"
+    defCV(5) = ""
+
+    For i = 1 To 5
+        Me.Controls("txtCV" & i).Text = DocMauChuKy("CV_" & i, defCV(i))
+        Me.Controls("txtHT" & i).Text = DocMauChuKy("HT_" & i, defHT(i))
+    Next i
+
+    CapNhatHienThiDong
+End Sub
+
+Private Sub cboSoNguoi_Change()
+    CapNhatHienThiDong
+End Sub
+
+Private Sub chkNgay_Click()
+    Me.txtNgay.Enabled = Me.chkNgay.Value
+End Sub
+
+Private Sub CapNhatHienThiDong()
+    Dim n As Long, i As Long
+    n = Val(Me.cboSoNguoi.Value)
+    If n < 1 Then n = 1
+    If n > 5 Then n = 5
+
+    For i = 1 To 5
+        Dim vis As Boolean
+        vis = (i <= n)
+        Me.Controls("lblRow" & i).Visible = vis
+        Me.Controls("txtCV" & i).Visible = vis
+        Me.Controls("txtHT" & i).Visible = vis
+    Next i
+End Sub
+
+Private Sub LayDuLieuForm(ByRef soNguoi As Long, ByRef coNgay As Boolean, ByRef chuoiNgay As String, _
+                          ByRef diaDanh As String, ByRef kieuShape As Boolean, ByRef coChu As Single, _
+                          ByRef chucVu() As String, ByRef hoTen() As String)
+    Dim i As Long
+    soNguoi = Val(Me.cboSoNguoi.Value)
+    If soNguoi < 1 Then soNguoi = 1
+    If soNguoi > 5 Then soNguoi = 5
+
+    coNgay = Me.chkNgay.Value
+    chuoiNgay = Trim(Me.txtNgay.Text)
+    ' Tach dia danh truoc dau phay de luu mau cho lan sau
+    Dim posComma As Long
+    posComma = InStr(chuoiNgay, ",")
+    If posComma > 1 Then
+        diaDanh = Trim(Left(chuoiNgay, posComma - 1))
+    Else
+        diaDanh = "Qu" & ChrW(7843) & "ng Ninh"
+    End If
+
+    kieuShape = Me.optShape.Value
+    coChu = Val(Me.cboCoChu.Value)
+    If coChu < 8 Or coChu > 20 Then coChu = 12
+
+    ReDim chucVu(1 To 5)
+    ReDim hoTen(1 To 5)
+    For i = 1 To 5
+        chucVu(i) = Trim(Me.Controls("txtCV" & i).Text)
+        hoTen(i) = Trim(Me.Controls("txtHT" & i).Text)
+    Next i
+End Sub
+
+Private Sub btnLuuMau_Click()
+    Dim soNguoi As Long, coNgay As Boolean, chuoiNgay As String, diaDanh As String
+    Dim kieuShape As Boolean, coChu As Single
+    Dim chucVu() As String, hoTen() As String
+
+    LayDuLieuForm soNguoi, coNgay, chuoiNgay, diaDanh, kieuShape, coChu, chucVu, hoTen
+    LuuMauChuKy soNguoi, coNgay, diaDanh, kieuShape, coChu, chucVu, hoTen
+    ShowMsgU ChrW(272) & ChrW(227) & " l" & ChrW(432) & "u m" & ChrW(7851) & "u ch" & ChrW(7919) & " k" & ChrW(253) & " m" & ChrW(7863) & "c " & ChrW(273) & ChrW(7883) & "nh! L" & ChrW(7847) & "n sau m" & ChrW(7903) & " l" & ChrW(234) & "n s" & ChrW(7869) & " t" & ChrW(7921) & " " & ChrW(273) & "i" & ChrW(7873) & "n s" & ChrW(7861) & "n.", vbInformation
+End Sub
+
+Private Sub btnChen_Click()
+    Dim soNguoi As Long, coNgay As Boolean, chuoiNgay As String, diaDanh As String
+    Dim kieuShape As Boolean, coChu As Single
+    Dim chucVu() As String, hoTen() As String
+
+    LayDuLieuForm soNguoi, coNgay, chuoiNgay, diaDanh, kieuShape, coChu, chucVu, hoTen
+    ' Tu dong nho thiet lap gan nhat
+    LuuMauChuKy soNguoi, coNgay, diaDanh, kieuShape, coChu, chucVu, hoTen
+
+    Me.Hide
+    If Not gTargetSignatureRange Is Nothing Then
+        If kieuShape Then
+            ThucHienChenChuKy_Shape gTargetSignatureRange, soNguoi, coNgay, chuoiNgay, coChu, chucVu, hoTen
+        Else
+            ThucHienChenChuKy_Cells gTargetSignatureRange, soNguoi, coNgay, chuoiNgay, coChu, chucVu, hoTen
+        End If
+    End If
+    Unload Me
+End Sub
+
+Private Sub btnHuy_Click()
+    Unload Me
+End Sub

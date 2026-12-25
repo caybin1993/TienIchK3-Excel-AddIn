@@ -1,0 +1,105 @@
+Option Explicit
+
+Private Sub UserForm_Initialize()
+    Me.Caption = "Ti" & ChrW(7879) & "n " & ChrW(237) & "ch K3 - " & ChrW(272) & ChrW(225) & "nh S" & ChrW(7889) & " Trang"
+
+    Me.lblViTri.Caption = "1. Ch" & ChrW(7885) & "n v" & ChrW(7883) & " tr" & ChrW(237) & " " & ChrW(273) & ChrW(225) & "nh s" & ChrW(7889) & " trang:"
+    Me.optVT0.Caption = ChrW(272) & ChrW(7847) & "u trang - Tr" & ChrW(225) & "i"
+    Me.optVT1.Caption = ChrW(272) & ChrW(7847) & "u trang - Gi" & ChrW(7919) & "a"
+    Me.optVT2.Caption = ChrW(272) & ChrW(7847) & "u trang - Ph" & ChrW(7843) & "i"
+    Me.optVT3.Caption = "Ch" & ChrW(226) & "n trang - Tr" & ChrW(225) & "i"
+    Me.optVT4.Caption = "Ch" & ChrW(226) & "n trang - Gi" & ChrW(7919) & "a"
+    Me.optVT5.Caption = "Ch" & ChrW(226) & "n trang - Ph" & ChrW(7843) & "i"
+
+    Me.lblKieu.Caption = "2. Ki" & ChrW(7875) & "u hi" & ChrW(7875) & "n th" & ChrW(7883) & ":"
+    Me.lblCoChu.Caption = "C" & ChrW(7905) & " ch" & ChrW(7919) & ":"
+    Me.lblBatDau.Caption = "B" & ChrW(7855) & "t " & ChrW(273) & ChrW(7847) & "u t" & ChrW(7915) & " trang:"
+
+    Me.chkAnTrangDau.Caption = ChrW(7848) & "n s" & ChrW(7889) & " trang " & ChrW(7903) & " trang " & ChrW(273) & ChrW(7847) & "u ti" & ChrW(234) & "n (Chu" & ChrW(7849) & "n N" & ChrW(272) & " 30)"
+    Me.lblPhamVi.Caption = "3. Ph" & ChrW(7841) & "m vi " & ChrW(225) & "p d" & ChrW(7909) & "ng:"
+    Me.optSheetNay.Caption = "Ch" & ChrW(7881) & " Sheet hi" & ChrW(7879) & "n t" & ChrW(7841) & "i"
+    Me.optToanBo.Caption = "To" & ChrW(224) & "n b" & ChrW(7897) & " c" & ChrW(225) & "c Sheet trong file"
+
+    Me.btnXoa.Caption = "X" & ChrW(243) & "a s" & ChrW(7889) & " trang"
+    Me.btnApDung.Caption = ChrW(193) & "p D" & ChrW(7909) & "ng"
+    Me.btnHuy.Caption = ChrW(272) & ChrW(243) & "ng"
+
+    ' Nap kieu hien thi
+    Me.cboKieu.Clear
+    Me.cboKieu.AddItem "1  (Ch" & ChrW(7881) & " hi" & ChrW(7879) & "n s" & ChrW(7889) & ")"
+    Me.cboKieu.AddItem "1 / 5  (S" & ChrW(7889) & " trang / T" & ChrW(7893) & "ng)"
+    Me.cboKieu.AddItem "Trang 1"
+    Me.cboKieu.AddItem "Trang 1 / 5"
+    Me.cboKieu.AddItem "- 1 -"
+
+    ' Nap co chu (9..16)
+    Dim sz As Long
+    Me.cboCoChu.Clear
+    For sz = 9 To 16
+        Me.cboCoChu.AddItem CStr(sz)
+    Next sz
+
+    ' Doc thiet lap da luu
+    Dim vt As Long, k As Long
+    vt = Val(DocMauSoTrang("ViTri", "4")) ' Mac dinh: Chan trang - Giua
+    If vt < 0 Or vt > 5 Then vt = 4
+    Me.Controls("optVT" & vt).Value = True
+
+    k = Val(DocMauSoTrang("Kieu", "3")) ' Mac dinh: Trang 1 / 5
+    If k < 0 Or k > 4 Then k = 3
+    Me.cboKieu.ListIndex = k
+
+    Me.cboCoChu.Value = DocMauSoTrang("CoChu", "12")
+    Me.chkAnTrangDau.Value = (DocMauSoTrang("AnTrangDau", "1") = "1")
+    Me.txtBatDau.Text = DocMauSoTrang("SoBatDau", "1")
+
+    If DocMauSoTrang("ToanBoFile", "0") = "1" Then
+        Me.optToanBo.Value = True
+    Else
+        Me.optSheetNay.Value = True
+    End If
+End Sub
+
+Private Function LayViTriChon() As Long
+    Dim i As Long
+    For i = 0 To 5
+        If Me.Controls("optVT" & i).Value = True Then
+            LayViTriChon = i
+            Exit Function
+        End If
+    Next i
+    LayViTriChon = 4
+End Function
+
+Private Sub btnApDung_Click()
+    Dim vt As Long, k As Long, cc As Long, bd As Long
+    Dim an1 As Boolean, allSh As Boolean
+
+    vt = LayViTriChon()
+    k = Me.cboKieu.ListIndex
+    If k < 0 Then k = 3
+    cc = Val(Me.cboCoChu.Value)
+    If cc < 8 Or cc > 20 Then cc = 12
+    an1 = Me.chkAnTrangDau.Value
+    bd = Val(Me.txtBatDau.Text)
+    If bd < 1 Then bd = 1
+    allSh = Me.optToanBo.Value
+
+    LuuMauSoTrang vt, k, cc, an1, bd, allSh
+
+    Me.Hide
+    ApDungDanhSoTrang vt, k, cc, an1, bd, allSh
+    Unload Me
+End Sub
+
+Private Sub btnXoa_Click()
+    Dim allSh As Boolean
+    allSh = Me.optToanBo.Value
+    Me.Hide
+    XoaSoTrang allSh
+    Unload Me
+End Sub
+
+Private Sub btnHuy_Click()
+    Unload Me
+End Sub

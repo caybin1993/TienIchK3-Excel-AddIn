@@ -1,0 +1,106 @@
+Option Explicit
+
+Private Sub UserForm_Initialize()
+    Me.Caption = "Ti" & ChrW(7879) & "n " & ChrW(237) & "ch K3 - Ch" & ChrW(232) & "n N" & ChrW(7897) & "i Dung V" & ChrW(259) & "n B" & ChrW(7843) & "n"
+
+    If Not gTargetTextRange Is Nothing Then
+        Me.lblVungChon.Caption = "V" & ChrW(249) & "ng " & ChrW(273) & "ang khoanh: " & _
+            gTargetTextRange.Address(False, False) & "  (" & _
+            gTargetTextRange.Columns.Count & " c" & ChrW(7897) & "t x " & _
+            gTargetTextRange.Rows.Count & " d" & ChrW(242) & "ng)"
+    End If
+
+    Me.lblCoChu.Caption = "C" & ChrW(7905) & " ch" & ChrW(7919) & ":"
+    Me.lblCanLe.Caption = "C" & ChrW(259) & "n l" & ChrW(7873) & ":"
+    Me.chkDam.Caption = ChrW(272) & ChrW(7853) & "m (B)"
+    Me.chkNghieng.Caption = "Nghi" & ChrW(234) & "ng (I)"
+    Me.chkGachChan.Caption = "G" & ChrW(7841) & "ch ch" & ChrW(226) & "n (U)"
+    Me.chkThutDauDong.Caption = "Th" & ChrW(7909) & "t " & ChrW(273) & ChrW(7847) & "u d" & ChrW(242) & "ng m" & ChrW(7895) & "i " & ChrW(273) & "o" & ChrW(7841) & "n"
+    Me.chkCoVien.Caption = "K" & ChrW(7867) & " vi" & ChrW(7873) & "n khung bao quanh"
+
+    Me.lblNoiDung.Caption = "Nh" & ChrW(7853) & "p n" & ChrW(7897) & "i dung v" & ChrW(259) & "n b" & ChrW(7843) & "n (b" & ChrW(7845) & "m Enter " & ChrW(273) & ChrW(7875) & " xu" & ChrW(7889) & "ng d" & ChrW(242) & "ng m" & ChrW(7899) & "i):"
+    Me.lblKieu.Caption = "Ki" & ChrW(7875) & "u ch" & ChrW(232) & "n:"
+    Me.optShape.Caption = "Khung v" & ChrW(259) & "n b" & ChrW(7843) & "n t" & ChrW(7921) & " c" & ChrW(259) & "n chu" & ChrW(7849) & "n (Khuy" & ChrW(234) & "n d" & ChrW(249) & "ng)"
+    Me.optCell.Caption = ChrW(212) & " Excel g" & ChrW(7897) & "p v" & ChrW(249) & "ng khoanh"
+
+    Me.btnXoaTrang.Caption = "X" & ChrW(243) & "a n" & ChrW(7897) & "i dung"
+    Me.btnChen.Caption = "Ch" & ChrW(232) & "n V" & ChrW(259) & "n B" & ChrW(7843) & "n"
+    Me.btnHuy.Caption = ChrW(272) & ChrW(243) & "ng"
+
+    ' Nap co chu 10..20
+    Dim sz As Long
+    Me.cboCoChu.Clear
+    For sz = 10 To 20
+        Me.cboCoChu.AddItem CStr(sz)
+    Next sz
+
+    ' Nap can le
+    Me.cboCanLe.Clear
+    Me.cboCanLe.AddItem "C" & ChrW(259) & "n tr" & ChrW(225) & "i"
+    Me.cboCanLe.AddItem "C" & ChrW(259) & "n gi" & ChrW(7919) & "a"
+    Me.cboCanLe.AddItem "C" & ChrW(259) & "n ph" & ChrW(7843) & "i"
+    Me.cboCanLe.AddItem "C" & ChrW(259) & "n " & ChrW(273) & ChrW(7873) & "u 2 b" & ChrW(234) & "n (Justify)"
+
+    ' Doc thiet lap da luu
+    Me.cboCoChu.Value = DocCauHinhVanBan("CoChu", "14")
+    Dim cl As Long
+    cl = Val(DocCauHinhVanBan("CanLe", "3")) ' Mac dinh: Can deu 2 ben
+    If cl < 0 Or cl > 3 Then cl = 3
+    Me.cboCanLe.ListIndex = cl
+
+    Me.chkDam.Value = (DocCauHinhVanBan("Dam", "0") = "1")
+    Me.chkNghieng.Value = (DocCauHinhVanBan("Nghieng", "0") = "1")
+    Me.chkGachChan.Value = (DocCauHinhVanBan("GachChan", "0") = "1")
+    Me.chkThutDauDong.Value = (DocCauHinhVanBan("ThutDauDong", "1") = "1")
+    Me.chkCoVien.Value = (DocCauHinhVanBan("CoVien", "0") = "1")
+
+    If DocCauHinhVanBan("KieuShape", "1") = "1" Then
+        Me.optShape.Value = True
+    Else
+        Me.optCell.Value = True
+    End If
+
+    ' Nap noi dung cu (neu dang sua lai khung cu)
+    Me.txtNoiDung.Font.Name = "Times New Roman"
+    Me.txtNoiDung.Font.Size = 11
+    Me.txtNoiDung.Text = gExistingTextContent
+End Sub
+
+Private Sub btnXoaTrang_Click()
+    Me.txtNoiDung.Text = ""
+    Me.txtNoiDung.SetFocus
+End Sub
+
+Private Sub btnChen_Click()
+    Dim nd As String
+    Dim cc As Single, cl As Long
+    Dim dam As Boolean, ngh As Boolean, gc As Boolean, thut As Boolean, vien As Boolean, kShape As Boolean
+
+    nd = Me.txtNoiDung.Text
+    cc = Val(Me.cboCoChu.Value)
+    If cc < 10 Or cc > 20 Then cc = 14
+    cl = Me.cboCanLe.ListIndex
+    If cl < 0 Then cl = 3
+    dam = Me.chkDam.Value
+    ngh = Me.chkNghieng.Value
+    gc = Me.chkGachChan.Value
+    thut = Me.chkThutDauDong.Value
+    vien = Me.chkCoVien.Value
+    kShape = Me.optShape.Value
+
+    LuuCauHinhVanBan cc, cl, dam, ngh, gc, thut, vien, kShape
+
+    Me.Hide
+    If Not gTargetTextRange Is Nothing Then
+        If kShape Then
+            ThucHienChenVanBan_Shape gTargetTextRange, nd, cc, cl, dam, ngh, gc, thut, vien
+        Else
+            ThucHienChenVanBan_Cells gTargetTextRange, nd, cc, cl, dam, ngh, gc, thut, vien
+        End If
+    End If
+    Unload Me
+End Sub
+
+Private Sub btnHuy_Click()
+    Unload Me
+End Sub

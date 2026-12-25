@@ -1,0 +1,216 @@
+Option Explicit
+
+Private Const REG_APP_IN As String = "TienIchK3_In2Mat"
+Private Const REG_SEC_IN As String = "CauHinh"
+
+Private Sub UserForm_Initialize()
+    Me.Caption = "Tien ich K3 - In 2 Mat & Chan / Le"
+
+    ' Thong tin Sheet & May in
+    CapNhatThongTinSheet
+
+    ' Nhan tieng Viet Unicode
+    Me.btnDoiMayIn.Caption = ChrW(272) & ChrW(7893) & "i m" & ChrW(225) & "y in..."
+    Me.lblCheDo.Caption = "1. Ch" & ChrW(7885) & "n ch" & ChrW(7871) & " " & ChrW(273) & ChrW(7897) & " in:"
+    Me.opt2Mat.Caption = "In 2 m" & ChrW(7863) & "t th" & ChrW(7911) & " c" & ChrW(244) & "ng (In L" & ChrW(7867) & " tr" & ChrW(432) & ChrW(7899) & "c -> Nh" & ChrW(7855) & "c l" & ChrW(7853) & "t gi" & ChrW(7845) & "y -> In Ch" & ChrW(7861) & "n sau)"
+    Me.optLe.Caption = "Ch" & ChrW(7881) & " in c" & ChrW(225) & "c trang L" & ChrW(7866) & " (1, 3, 5...)"
+    Me.optChan.Caption = "Ch" & ChrW(7881) & " in c" & ChrW(225) & "c trang CH" & ChrW(7860) & "N (2, 4, 6...)"
+
+    Me.lblPhamVi.Caption = "2. Kho" & ChrW(7843) & "ng trang & S" & ChrW(7889) & " b" & ChrW(7843) & "n in:"
+    Me.lblTuTrang.Caption = "T" & ChrW(7915) & " trang:"
+    Me.lblDenTrang.Caption = ChrW(272) & ChrW(7871) & "n trang:"
+    Me.lblSoBan.Caption = "S" & ChrW(7889) & " b" & ChrW(7843) & "n:"
+
+    Me.lblThuTu.Caption = "3. Th" & ChrW(7913) & " t" & ChrW(7921) & " in m" & ChrW(7863) & "t CH" & ChrW(7860) & "N:"
+    Me.optNguoc.Caption = "In ng" & ChrW(432) & ChrW(7907) & "c (VD: 10, 8, 6, 4, 2) - Chu" & ChrW(7849) & "n Canon 2900 / HP (Khuy" & ChrW(234) & "n d" & ChrW(249) & "ng)"
+    Me.optXuoi.Caption = "In xu" & ChrW(244) & "i (VD: 2, 4, 6, 8, 10)"
+
+    Me.lblXemTruocTtl.Caption = "Xem tr" & ChrW(432) & ChrW(7899) & "c danh s" & ChrW(225) & "ch trang s" & ChrW(7869) & " in:"
+    Me.btnInNgay.Caption = "B" & ChrW(7855) & "t " & ChrW(272) & ChrW(7847) & "u In"
+    Me.btnHuy.Caption = ChrW(272) & ChrW(243) & "ng"
+
+    ' Gia tri ban dau
+    Me.txtTuTrang.Text = "1"
+    Me.txtDenTrang.Text = CStr(gIn2MatTotalPages)
+    Me.txtSoBan.Text = "1"
+
+    Select Case gIn2MatMode
+        Case 1: Me.optLe.Value = True
+        Case 2: Me.optChan.Value = True
+        Case Else: Me.opt2Mat.Value = True
+    End Select
+
+    Dim savedRev As String
+    savedRev = GetSetting(REG_APP_IN, REG_SEC_IN, "ThuTuNguoc", "1")
+    If savedRev = "1" Then
+        Me.optNguoc.Value = True
+    Else
+        Me.optXuoi.Value = True
+    End If
+
+    CapNhatXemTruoc
+End Sub
+
+Private Sub CapNhatThongTinSheet()
+    Dim paTxt As String
+    paTxt = ""
+    If Not gIn2MatSheet Is Nothing Then
+        If Len(Trim(gIn2MatSheet.PageSetup.PrintArea)) > 0 Then
+            paTxt = "  [PrintArea: " & gIn2MatSheet.PageSetup.PrintArea & "]"
+        End If
+        Me.lblSheetInfo.Caption = "Sheet: " & gIn2MatSheet.Name & "   |   T" & ChrW(7893) & "ng s" & ChrW(7889) & " trang: " & gIn2MatTotalPages & " trang" & paTxt
+    End If
+    Me.lblMayIn.Caption = "M" & ChrW(225) & "y in: " & Application.ActivePrinter
+End Sub
+
+Private Sub btnDoiMayIn_Click()
+    On Error Resume Next
+    If Application.Dialogs(xlDialogPrinterSetup).Show Then
+        If Not gIn2MatSheet Is Nothing Then
+            gIn2MatTotalPages = GetSheetPageCount(gIn2MatSheet)
+            Me.txtDenTrang.Text = CStr(gIn2MatTotalPages)
+        End If
+        CapNhatThongTinSheet
+        CapNhatXemTruoc
+    End If
+End Sub
+
+Private Sub opt2Mat_Click()
+    CapNhatXemTruoc
+End Sub
+
+Private Sub optLe_Click()
+    CapNhatXemTruoc
+End Sub
+
+Private Sub optChan_Click()
+    CapNhatXemTruoc
+End Sub
+
+Private Sub optNguoc_Click()
+    CapNhatXemTruoc
+End Sub
+
+Private Sub optXuoi_Click()
+    CapNhatXemTruoc
+End Sub
+
+Private Sub txtTuTrang_Change()
+    CapNhatXemTruoc
+End Sub
+
+Private Sub txtDenTrang_Change()
+    CapNhatXemTruoc
+End Sub
+
+Private Sub CapNhatXemTruoc()
+    Dim mode As Long, fromP As Long, toP As Long, p As Long
+    Dim oddCount As Long, evenCount As Long, lastOdd As Long
+    Dim oddList As String, evenList As String, rev As Boolean
+
+    If Me.optLe.Value Then
+        mode = 1
+    ElseIf Me.optChan.Value Then
+        mode = 2
+    Else
+        mode = 0
+    End If
+
+    ' Luon bat nhom chon thu tu in (ap dung cho ca In 2 mat, Chi in Le, Chi in Chan)
+    Me.optNguoc.Enabled = True
+    Me.optXuoi.Enabled = True
+    Me.lblThuTu.Enabled = True
+
+    If mode = 1 Then
+        Me.lblThuTu.Caption = "3. Th" & ChrW(7913) & " t" & ChrW(7921) & " in trang L" & ChrW(7866) & ":"
+        Me.optNguoc.Caption = "In ng" & ChrW(432) & ChrW(7907) & "c (VD: 9, 7, 5, 3, 1)"
+        Me.optXuoi.Caption = "In xu" & ChrW(244) & "i (VD: 1, 3, 5, 7, 9)"
+    ElseIf mode = 2 Then
+        Me.lblThuTu.Caption = "3. Th" & ChrW(7913) & " t" & ChrW(7921) & " in trang CH" & ChrW(7860) & "N:"
+        Me.optNguoc.Caption = "In ng" & ChrW(432) & ChrW(7907) & "c (VD: 10, 8, 6, 4, 2) - Chu" & ChrW(7849) & "n Canon 2900 / HP (Khuy" & ChrW(234) & "n d" & ChrW(249) & "ng)"
+        Me.optXuoi.Caption = "In xu" & ChrW(244) & "i (VD: 2, 4, 6, 8, 10)"
+    Else
+        Me.lblThuTu.Caption = "3. Th" & ChrW(7913) & " t" & ChrW(7921) & " in m" & ChrW(7863) & "t CH" & ChrW(7860) & "N:"
+        Me.optNguoc.Caption = "In ng" & ChrW(432) & ChrW(7907) & "c (VD: 10, 8, 6, 4, 2) - Chu" & ChrW(7849) & "n Canon 2900 / HP (Khuy" & ChrW(234) & "n d" & ChrW(249) & "ng)"
+        Me.optXuoi.Caption = "In xu" & ChrW(244) & "i (VD: 2, 4, 6, 8, 10)"
+    End If
+
+    fromP = CLng(Val(Me.txtTuTrang.Text))
+    toP = CLng(Val(Me.txtDenTrang.Text))
+    If fromP < 1 Or toP < fromP Then
+        Me.lblPreview1.Caption = "Kho" & ChrW(7843) & "ng trang kh" & ChrW(244) & "ng h" & ChrW(7907) & "p l" & ChrW(7879) & "!"
+        Me.lblPreview2.Caption = ""
+        Me.lblCanhBao.Caption = ""
+        Exit Sub
+    End If
+
+    rev = Me.optNguoc.Value
+    oddCount = 0: evenCount = 0: lastOdd = 0
+    For p = fromP To toP
+        If p Mod 2 = 1 Then
+            oddCount = oddCount + 1
+            lastOdd = p
+        Else
+            evenCount = evenCount + 1
+        End If
+    Next p
+
+    oddList = RutGonDanhSach(BuildPageList(fromP, toP, True, (mode = 1 And rev)))
+    evenList = RutGonDanhSach(BuildPageList(fromP, toP, False, rev))
+
+    Me.lblCanhBao.Caption = ""
+    If mode = 0 Then
+        Me.lblPreview1.Caption = "- M" & ChrW(7863) & "t 1 (L" & ChrW(7867) & " - " & oddCount & " trang): " & IIf(oddCount > 0, oddList, "(kh" & ChrW(244) & "ng c" & ChrW(243) & ")")
+        Me.lblPreview2.Caption = "- M" & ChrW(7863) & "t 2 (Ch" & ChrW(7861) & "n - " & evenCount & " trang): " & IIf(evenCount > 0, evenList, "(kh" & ChrW(244) & "ng c" & ChrW(243) & ")")
+        If oddCount > evenCount And evenCount > 0 Then
+            Me.lblCanhBao.Caption = "* L" & ChrW(432) & "u " & ChrW(253) & ": Trang " & lastOdd & " l" & ChrW(224) & " t" & ChrW(7901) & " l" & ChrW(7867) & " cu" & ChrW(7889) & "i - nh" & ChrW(7899) & " r" & ChrW(250) & "t ra tr" & ChrW(432) & ChrW(7899) & "c khi l" & ChrW(7853) & "t gi" & ChrW(7845) & "y!"
+        End If
+    ElseIf mode = 1 Then
+        Me.lblPreview1.Caption = "- S" & ChrW(7869) & " in " & oddCount & " trang L" & ChrW(7866) & ": " & IIf(oddCount > 0, oddList, "(kh" & ChrW(244) & "ng c" & ChrW(243) & ")")
+        Me.lblPreview2.Caption = ""
+    Else
+        Me.lblPreview1.Caption = "- S" & ChrW(7869) & " in " & evenCount & " trang CH" & ChrW(7860) & "N: " & IIf(evenCount > 0, evenList, "(kh" & ChrW(244) & "ng c" & ChrW(243) & ")")
+        Me.lblPreview2.Caption = ""
+    End If
+End Sub
+
+Private Function RutGonDanhSach(ByVal s As String) As String
+    If Len(s) > 68 Then
+        RutGonDanhSach = Left(s, 52) & " ... " & Right(s, 10)
+    Else
+        RutGonDanhSach = s
+    End If
+End Function
+
+Private Sub btnInNgay_Click()
+    Dim mode As Long, fromP As Long, toP As Long, copies As Long, rev As Boolean
+
+    If Me.optLe.Value Then
+        mode = 1
+    ElseIf Me.optChan.Value Then
+        mode = 2
+    Else
+        mode = 0
+    End If
+
+    fromP = CLng(Val(Me.txtTuTrang.Text))
+    toP = CLng(Val(Me.txtDenTrang.Text))
+    copies = CLng(Val(Me.txtSoBan.Text))
+    rev = Me.optNguoc.Value
+
+    If fromP < 1 Or toP < fromP Then
+        ShowMsgInAn "Kho" & ChrW(7843) & "ng trang kh" & ChrW(244) & "ng h" & ChrW(7907) & "p l" & ChrW(7879) & "! Vui l" & ChrW(242) & "ng ki" & ChrW(7875) & "m tra l" & ChrW(7841) & "i T" & ChrW(7915) & " trang / " & ChrW(272) & ChrW(7871) & "n trang.", vbExclamation
+        Exit Sub
+    End If
+    If copies < 1 Then copies = 1
+
+    SaveSetting REG_APP_IN, REG_SEC_IN, "ThuTuNguoc", IIf(rev, "1", "0")
+
+    Me.Hide
+    ThucHienInTuForm gIn2MatSheet, mode, fromP, toP, copies, rev
+    Unload Me
+End Sub
+
+Private Sub btnHuy_Click()
+    Unload Me
+End Sub
